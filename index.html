@@ -228,7 +228,14 @@
         opacity: .75;
       }
       .tile .num {
+        position: relative;
         display: block;
+        height: 1.08em;
+        overflow: hidden;
+        perspective: 320px;
+        /* Soft fade at the top and bottom edges while numbers roll through. */
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
         font-family: "Frank Ruhl Libre", serif;
         font-weight: 700;
         font-size: clamp(1.9rem, min(8vw, 5.4svh), 3.25rem);
@@ -236,6 +243,14 @@
         font-variant-numeric: tabular-nums;
         direction: ltr;
         color: var(--ink);
+      }
+      .tile .num .digit {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        will-change: transform, opacity, filter;
       }
       .tile .label {
         display: block;
@@ -245,14 +260,6 @@
         font-weight: 700;
         color: var(--gold-deep);
         letter-spacing: .05em;
-      }
-      .tile.tick .num { animation: tick .45s ease; }
-      @keyframes tick {
-        0% { transform: translateY(-4px); opacity: .45; }
-        100% { transform: translateY(0); opacity: 1; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .tile.tick .num { animation: none; }
       }
 
       .message {
@@ -523,7 +530,6 @@
           hours: document.getElementById("hours"),
           minutes: document.getElementById("minutes"),
           seconds: document.getElementById("seconds"),
-          tileSeconds: document.getElementById("tile-seconds"),
           until: document.getElementById("until"),
           message: document.getElementById("message"),
           wDays: document.getElementById("w-days"),
@@ -542,6 +548,57 @@
           return n + " ימים";
         }
 
+        /* ---------- Rolling number transition ---------- */
+        // On every change the old number sinks away with a fade and a
+        // slight blur while the new one drops in from above, like a
+        // flip clock counting down. Runs on all four tiles; the seconds
+        // tile is simply the one that changes every second.
+        var displayed = {};
+        var reduceMotion = !!(window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+        function setNumber(el, value) {
+          value = String(value);
+          if (displayed[el.id] === value) return;
+          var first = !(el.id in displayed);
+          displayed[el.id] = value;
+          el.setAttribute("aria-label", value);
+
+          // Drop any number still on its way out from a previous change.
+          var stale = el.querySelectorAll(".digit:not(.current)");
+          for (var i = 0; i < stale.length; i++) stale[i].remove();
+          var old = el.querySelector(".digit.current");
+
+          var span = document.createElement("span");
+          span.className = "digit current";
+          span.setAttribute("aria-hidden", "true");
+          span.textContent = value;
+
+          if (first || !old || reduceMotion || !span.animate) {
+            el.textContent = "";
+            el.appendChild(span);
+            return;
+          }
+
+          old.classList.remove("current");
+          el.appendChild(span);
+          var timing = {
+            duration: 640,
+            easing: "cubic-bezier(0.33, 1, 0.68, 1)",
+            fill: "forwards"
+          };
+          old.animate([
+            { transform: "translateY(0) rotateX(0deg) scale(1)", opacity: 1, filter: "blur(0px)" },
+            { transform: "translateY(60%) rotateX(-38deg) scale(0.96)", opacity: 0, filter: "blur(3px)" }
+          ], timing).onfinish = function () {
+            if (old.parentNode) old.remove();
+          };
+          span.animate([
+            { transform: "translateY(-60%) rotateX(38deg) scale(0.96)", opacity: 0, filter: "blur(3px)" },
+            { transform: "translateY(0) rotateX(0deg) scale(1)", opacity: 1, filter: "blur(0px)" }
+          ], timing);
+        }
+
         function remaining() {
           var diff = target - Date.now();
           if (diff <= 0) return null;
@@ -557,10 +614,10 @@
         function update() {
           var r = remaining();
           if (!r) {
-            els.days.textContent = "0";
-            els.hours.textContent = "00";
-            els.minutes.textContent = "00";
-            els.seconds.textContent = "00";
+            setNumber(els.days, "0");
+            setNumber(els.hours, "00");
+            setNumber(els.minutes, "00");
+            setNumber(els.seconds, "00");
             els.until.textContent = "היום הגדול הגיע";
             els.message.textContent = "מזל טוב ליהודה לייב וחנה!";
             els.wDays.textContent = "מזל טוב!";
@@ -568,16 +625,13 @@
             refreshShareImage();
             return;
           }
-          els.days.textContent = r.days;
-          els.hours.textContent = pad(r.hours);
-          els.minutes.textContent = pad(r.minutes);
-          els.seconds.textContent = pad(r.seconds);
+          setNumber(els.days, r.days);
+          setNumber(els.hours, pad(r.hours));
+          setNumber(els.minutes, pad(r.minutes));
+          setNumber(els.seconds, pad(r.seconds));
 
           if (r.seconds !== lastSecond) {
             lastSecond = r.seconds;
-            els.tileSeconds.classList.remove("tick");
-            void els.tileSeconds.offsetWidth;
-            els.tileSeconds.classList.add("tick");
             refreshShareImage();
           }
 
