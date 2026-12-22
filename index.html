@@ -22,7 +22,7 @@
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>שעון ספירה לחתונה — יהודה לייב וחנה</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,19 +30,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@700;800;900&family=Heebo:wght@300;400;500;600;700&family=Noto+Serif+Hebrew:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
-        color-scheme: light dark;
-        --bg: #f7f1e5;
-        --paper: #fffdf7;
-        --ink: #3d3222;
-        --ink-soft: #7a6a4f;
-        --gold: #a9823f;
-        --gold-deep: #8a6a2f;
-        --gold-soft: #c9a86a;
-        --gold-pale: #e7d9ba;
-        --line: #e3d5b8;
-        --tile-bg: #fffdf7;
-        --shadow: 0 24px 55px rgba(122, 94, 46, 0.18);
-        --shadow-soft: 0 10px 28px rgba(122, 94, 46, 0.13);
+        /* Always the bright invitation design, even when the device
+           itself is in dark mode. */
+        color-scheme: light;
+        --bg: #fbf6ea;
+        --paper: #fffef9;
+        --ink: #463a28;
+        --ink-soft: #857355;
+        --gold: #b08d4c;
+        --gold-deep: #8f6f35;
+        --gold-soft: #d3b57e;
+        --gold-pale: #eee0c2;
+        --line: #eadfc6;
+        --tile-bg: #fffef9;
+        --shadow: 0 24px 55px rgba(150, 120, 70, 0.16);
+        --shadow-soft: 0 10px 28px rgba(150, 120, 70, 0.11);
         --screen-h: 100dvh;
         --screen-h: 100svh;
         --bottom-reserve: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
@@ -51,28 +53,12 @@
         --font-numbers: "Noto Serif Hebrew", "Bellefair", serif;
         --font-body: "Heebo", system-ui, -apple-system, "Segoe UI", sans-serif;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #171410;
-          --paper: #211c15;
-          --ink: #f3ead6;
-          --ink-soft: #c4b28d;
-          --gold: #c9a86a;
-          --gold-deep: #d9bc82;
-          --gold-soft: #a9823f;
-          --gold-pale: #4a3d26;
-          --line: #3d3322;
-          --tile-bg: #262017;
-          --shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
-          --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.45);
-        }
-      }
       * { box-sizing: border-box; }
       html, body { margin: 0; padding: 0; height: 100%; }
       body {
         font-family: var(--font-body);
         background:
-          radial-gradient(1100px 620px at 50% -8%, rgba(201, 168, 106, 0.20), rgba(201, 168, 106, 0) 62%),
+          radial-gradient(1100px 620px at 50% -8%, rgba(211, 181, 126, 0.22), rgba(211, 181, 126, 0) 62%),
           var(--bg);
         color: var(--ink);
         overflow: hidden;
@@ -338,9 +324,9 @@
         line-height: 1.2;
         font-weight: 600;
         letter-spacing: .02em;
-        color: #fffdf7;
-        background: linear-gradient(180deg, #b8914a, #96742f);
-        border: 1px solid #8a6a2f;
+        color: #fffef9;
+        background: linear-gradient(180deg, #c29e58, #a37f3a);
+        border: 1px solid #96742f;
         border-radius: 999px;
         padding: clamp(11px, 1.8svh, 14px) 34px;
         cursor: pointer;
@@ -423,7 +409,7 @@
       }
       .widget .scrim {
         position: absolute; inset: 0;
-        background: linear-gradient(to top, rgba(38, 29, 15, .80) 0%, rgba(38, 29, 15, .36) 46%, rgba(38, 29, 15, 0) 68%);
+        background: linear-gradient(to top, rgba(56, 44, 24, .72) 0%, rgba(56, 44, 24, .30) 46%, rgba(56, 44, 24, 0) 68%);
       }
       .widget .w-content {
         position: absolute;
@@ -509,7 +495,7 @@
       <svg class="rings" viewBox="0 0 64 38" aria-hidden="true">
         <circle cx="24" cy="20" r="14" />
         <circle cx="40" cy="20" r="14" />
-        <path d="M32 2 l4 5 -4 5 -4 -5 Z" fill="none" stroke="#a9823f" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M32 2 l4 5 -4 5 -4 -5 Z" fill="none" stroke="#b08d4c" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
       <p class="intro">סופרים את הימים לחתונה של</p>
       <h1>יהודה לייב <span class="amp">&amp;</span> חנה</h1>
@@ -752,24 +738,24 @@
           var cx = W / 2;
 
           // Background and invitation frame
-          ctx.fillStyle = "#f7f1e5";
+          ctx.fillStyle = "#fbf6ea";
           ctx.fillRect(0, 0, W, shareCanvas.height);
           var glow = ctx.createRadialGradient(cx, -60, 60, cx, -60, 780);
-          glow.addColorStop(0, "rgba(201, 168, 106, 0.28)");
-          glow.addColorStop(1, "rgba(201, 168, 106, 0)");
+          glow.addColorStop(0, "rgba(211, 181, 126, 0.30)");
+          glow.addColorStop(1, "rgba(211, 181, 126, 0)");
           ctx.fillStyle = glow;
           ctx.fillRect(0, 0, W, 720);
-          ctx.strokeStyle = "#c9a86a";
+          ctx.strokeStyle = "#d3b57e";
           ctx.lineWidth = 2;
           ctx.strokeRect(30, 30, W - 60, shareCanvas.height - 60);
-          ctx.strokeStyle = "#e7d9ba";
+          ctx.strokeStyle = "#eee0c2";
           ctx.strokeRect(44, 44, W - 88, shareCanvas.height - 88);
 
           ctx.textAlign = "center";
           ctx.direction = "rtl";
 
           // Rings
-          ctx.strokeStyle = "#a9823f";
+          ctx.strokeStyle = "#b08d4c";
           ctx.lineWidth = 4.5;
           ctx.beginPath(); ctx.arc(cx - 34, 122, 36, 0, Math.PI * 2); ctx.stroke();
           ctx.beginPath(); ctx.arc(cx + 34, 122, 36, 0, Math.PI * 2); ctx.stroke();
@@ -779,22 +765,22 @@
           ctx.closePath(); ctx.stroke();
 
           // Headings
-          ctx.fillStyle = "#8a6a2f";
+          ctx.fillStyle = "#8f6f35";
           ctx.font = '500 42px Heebo, sans-serif';
           ctx.fillText("סופרים את הימים לחתונה של", cx, 232);
-          ctx.fillStyle = "#3d3222";
+          ctx.fillStyle = "#463a28";
           ctx.font = '800 118px "Frank Ruhl Libre", serif';
           ctx.fillText("יהודה לייב & חנה", cx, 342);
-          ctx.fillStyle = "#7a6a4f";
+          ctx.fillStyle = "#857355";
           ctx.font = '400 50px Bellefair, serif';
           ctx.fillText("יום שלישי, כ\"ג אדר א' תשפ\"ז · 2 במרץ 2027", cx, 404);
 
           // Arched photo
           var px = cx - 300, py = 442, pw = 600, ph = 712;
           archPath(ctx, px - 14, py - 14, pw + 28, ph + 28);
-          ctx.fillStyle = "#fffdf7";
+          ctx.fillStyle = "#fffef9";
           ctx.fill();
-          ctx.strokeStyle = "#c9a86a";
+          ctx.strokeStyle = "#d3b57e";
           ctx.lineWidth = 2;
           ctx.stroke();
           ctx.save();
@@ -808,13 +794,13 @@
             // so the trees are cropped rather than the couple.
             ctx.drawImage(coupleImg, px + (pw - dw) / 2, py + (ph - dh) * 0.48, dw, dh);
           } else {
-            ctx.fillStyle = "#e7d9ba";
+            ctx.fillStyle = "#eee0c2";
             ctx.fillRect(px, py, pw, ph);
           }
           ctx.restore();
 
           // Countdown tiles, days on the left through seconds on the right
-          ctx.fillStyle = "#8a6a2f";
+          ctx.fillStyle = "#8f6f35";
           ctx.font = '600 44px Heebo, sans-serif';
           ctx.fillText(r ? "נשארו עוד" : "היום הגדול הגיע", cx, 1216);
 
@@ -828,28 +814,28 @@
           for (var i = 0; i < 4; i++) {
             var tx = startX + i * (tileW + gap);
             roundRectPath(ctx, tx, tileY, tileW, tileH, 26);
-            ctx.fillStyle = "#fffdf7";
+            ctx.fillStyle = "#fffef9";
             ctx.fill();
-            ctx.strokeStyle = "#e3d5b8";
+            ctx.strokeStyle = "#eadfc6";
             ctx.lineWidth = 2;
             ctx.stroke();
             roundRectPath(ctx, tx + 8, tileY + 8, tileW - 16, tileH - 16, 20);
-            ctx.strokeStyle = "#e7d9ba";
+            ctx.strokeStyle = "#eee0c2";
             ctx.stroke();
             ctx.direction = "ltr";
-            ctx.fillStyle = "#3d3222";
+            ctx.fillStyle = "#463a28";
             ctx.font = '700 88px "Noto Serif Hebrew", serif';
             ctx.fillText(values[i], tx + tileW / 2, tileY + 96);
             ctx.direction = "rtl";
-            ctx.fillStyle = "#8a6a2f";
+            ctx.fillStyle = "#8f6f35";
             ctx.font = '600 38px Heebo, sans-serif';
             ctx.fillText(labels[i], tx + tileW / 2, tileY + 142);
           }
 
-          ctx.fillStyle = "#3d3222";
+          ctx.fillStyle = "#463a28";
           ctx.font = '400 56px Bellefair, serif';
           ctx.fillText(r ? "מחכים ומתרגשים יחד איתכם" : "מזל טוב ליהודה לייב וחנה!", cx, 1482);
-          ctx.fillStyle = "#7a6a4f";
+          ctx.fillStyle = "#857355";
           ctx.font = '500 38px Heebo, sans-serif';
           ctx.fillText("כפר חב\"ד ב'", cx, 1534);
         }
