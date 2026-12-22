@@ -27,7 +27,7 @@
     <title>שעון ספירה לחתונה — יהודה לייב וחנה</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Heebo:wght@300;400;500;600;700&family=Noto+Serif+Hebrew:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@700;800;900&family=Heebo:wght@300;400;500;600;700&family=Noto+Serif+Hebrew:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
         color-scheme: light dark;
@@ -47,6 +47,7 @@
         --screen-h: 100svh;
         --bottom-reserve: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
         --font-display: "Bellefair", "Noto Serif Hebrew", serif;
+        --font-names: "Frank Ruhl Libre", "Noto Serif Hebrew", serif;
         --font-numbers: "Noto Serif Hebrew", "Bellefair", serif;
         --font-body: "Heebo", system-ui, -apple-system, "Segoe UI", sans-serif;
       }
@@ -132,14 +133,18 @@
       }
       h1 {
         margin: 0;
-        font-family: var(--font-display);
-        font-weight: 400;
-        font-size: clamp(2.3rem, min(11.5vw, 6.4svh), 4.3rem);
-        letter-spacing: .01em;
-        line-height: 1.08;
+        font-family: var(--font-names);
+        font-weight: 800;
+        font-size: clamp(2.4rem, min(11.5vw, 6.9svh), 4.6rem);
+        letter-spacing: .005em;
+        line-height: 1.05;
         white-space: nowrap;
       }
-      h1 .amp { color: var(--gold); }
+      h1 .amp {
+        color: var(--gold);
+        font-family: var(--font-display);
+        font-weight: 400;
+      }
       .date-line {
         margin: clamp(3px, .8svh, 8px) 0 0;
         font-family: var(--font-display);
@@ -379,7 +384,7 @@
         .share-btn { width: min(340px, 92%); justify-content: center; padding-inline: 24px; }
         .rings { width: 40px; height: 23px; }
         .intro { font-size: .92rem; margin-top: 3px; }
-        h1 { font-size: clamp(2rem, 10.6vw, 2.9rem); }
+        h1 { font-size: clamp(2.05rem, 10.8vw, 3rem); }
         .date-line { font-size: clamp(.92rem, 4.3vw, 1.15rem); }
         .until { margin: 7px 0 5px; font-size: .98rem; }
         .tile { padding: 8px 2px 6px; }
@@ -428,8 +433,8 @@
         text-align: center;
       }
       .widget .w-names {
-        font-family: var(--font-display);
-        font-weight: 400;
+        font-family: var(--font-names);
+        font-weight: 800;
         font-size: 19px; line-height: 24px;
         letter-spacing: .02em;
         margin: 0;
@@ -707,6 +712,7 @@
         if (document.fonts && document.fonts.load) {
           Promise.all([
             document.fonts.load('400 112px Bellefair'),
+            document.fonts.load('800 118px "Frank Ruhl Libre"'),
             document.fonts.load('700 88px "Noto Serif Hebrew"'),
             document.fonts.load('500 42px Heebo'),
             document.fonts.load('600 44px Heebo')
@@ -777,8 +783,8 @@
           ctx.font = '500 42px Heebo, sans-serif';
           ctx.fillText("סופרים את הימים לחתונה של", cx, 232);
           ctx.fillStyle = "#3d3222";
-          ctx.font = '400 112px Bellefair, serif';
-          ctx.fillText("יהודה לייב & חנה", cx, 338);
+          ctx.font = '800 118px "Frank Ruhl Libre", serif';
+          ctx.fillText("יהודה לייב & חנה", cx, 342);
           ctx.fillStyle = "#7a6a4f";
           ctx.font = '400 50px Bellefair, serif';
           ctx.fillText("יום שלישי, כ\"ג אדר א' תשפ\"ז · 2 במרץ 2027", cx, 404);
